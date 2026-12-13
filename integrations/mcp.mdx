@@ -1,9 +1,9 @@
 ---
 title: "Connect an AI assistant to your site with MCP"
-description: "Let Claude or another MCP client read and manage your posts, release notes, and media library directly, using the same permissions and tenant scoping as the admin."
+description: "Let Claude or another MCP client read and manage your posts, pages, release notes, and media library directly, using the same permissions and tenant scoping as the admin."
 ---
 
-KrateCMS ships a built-in [Model Context Protocol](https://modelcontextprotocol.io) server. Connect an MCP client — Claude Desktop, Claude in Cowork, or any other — and it can read and manage your **posts**, **release notes**, and **media library** directly, without you pasting content back and forth.
+KrateCMS ships a built-in [Model Context Protocol](https://modelcontextprotocol.io) server. Connect an MCP client — Claude Desktop, Claude in Cowork, or any other — and it can read and manage your **posts**, **release notes**, and **media library**, create draft **pages**, and read your **site profile**, without you pasting content back and forth.
 
 Everything the assistant does runs through the same permission, validation, and tenant-scoping rules as a signed-in user. It can't do anything the account behind its token couldn't do by hand.
 
@@ -57,6 +57,22 @@ In Cowork, the two values are configured as `KRATECMS_API_URL` (your site's base
   Ask for `view: summary` when the assistant is scanning a list rather than reading posts in full. It drops the body content, which keeps large lists from filling the assistant's context.
 </Tip>
 
+### Pages
+
+| Tool | What it does | Permission needed |
+|---|---|---|
+| `create_page` | Create a page from page modules, or from Markdown as one text block | Create pages |
+
+A page created over MCP is always saved as a **draft** and is saved right away, with no confirmation card (unlike [Agent mode](/ai/chat) in the admin chat). It uses the same modules and checks as Agent mode: it can't add a Custom HTML module or pick images from your media library, and it refuses a link to a page that doesn't exist or isn't published. There are no MCP tools to read, update or publish pages yet.
+
+### Site profile
+
+| Tool | What it does | Permission needed |
+|---|---|---|
+| `get_site_profile` | Read what your site says about your business: site name and description, [Business Info](/settings/general#business-info) including industry and business type, and your [brand voice](/settings/general#brand-voice) | Create posts |
+
+Ask your assistant to call `get_site_profile` before it drafts anything, so it writes from your facts and in your voice. It's read-only. Contact details and hours you hide on your [Krate page](/content/krate-page) are left out, just as they are for the admin chat.
+
 ### Media
 
 | Tool | What it does | Permission needed |
@@ -101,6 +117,7 @@ The token's user, roles, and site govern every call:
 - Authors and contributors can only update or delete **their own** posts, exactly as in the editor.
 - Media tools need the **Media** permission (editor and above); there's no per-asset ownership.
 - Attaching an image or track is gated on *both* post-edit and media permissions, since it reaches across two resources.
+- `create_page` needs the **Create pages** permission (editors and above). The **agent** role has no page permissions, so a token for an agent-role account can't create pages.
 
 ## Rate limits
 
