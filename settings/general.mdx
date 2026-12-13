@@ -41,23 +41,50 @@ If you rename your site, the new name appears immediately in the admin UI and in
 
 ## Business Info
 
-Your business identity details live on a dedicated **Business Info** page at **Settings → Business Info** (`/admin/settings/business-info`). These fields feed your [Krate page](/content/krate-page), transactional email footers, and structured data markup.
+Your business details live on their own page at **Settings → Business Info** (`/admin/settings/business-info`). Some fields feed your [Krate page](/content/krate-page), email footers and structured data. Others are only for the [AI assistant](/ai/chat), so the pages and posts it drafts describe your business correctly. None of the AI-only fields appear on your site.
+
+### About your business
 
 | Field | Description |
 |---|---|
-| **Business name** | The legal or operating name of your organization. Used on the Krate page, in email footers, and in JSON-LD structured data. |
+| **Business name** | The legal or operating name of your organization. Used on the Krate page, in email footers and in JSON-LD structured data. |
+| **What your business does** | Up to 500 characters, in your own words. Tells the AI assistant what you do. Leave it blank and the assistant uses the site description from General settings instead, which is written for search results and link previews. Not shown on your site. |
+| **Industry** | Pick the closest match, or **Other** to describe it yourself. Gives the AI assistant general context. Not shown on your site. |
+| **Business type** | Local shop or service, Business to business (B2B), Online store, Nonprofit, or Creator or personal brand. Gives the AI assistant general context. Not shown on your site. |
+
+<Note>
+  Industry and business type are background only. Your own description, details and brand voice always come first, so the assistant won't add services or claims just because they're common in your industry.
+</Note>
+
+### Brand voice
+
+These optional fields tell the AI assistant how to write for you, so its drafts sound like you. None of them is shown on your site.
+
+| Field | What to put there |
+|---|---|
+| **Who it's for** | Your audience, in a sentence. |
+| **Tone** | A few words, for example "warm, plain-spoken, a little playful". |
+| **Words to use** | Words and phrases you want in your copy. |
+| **Words to avoid** | Words you never want to see, such as "world-class" or "synergy". |
+| **Claims never to make** | Things the assistant must never say about you, such as "organic" or "same-day delivery". |
+| **A sample paragraph in your voice** | A short paragraph you've written that sounds right. The assistant uses it as a style guide. |
+
+### Contact, address, and hours
+
+| Field | Description |
+|---|---|
+| **Email** | A public contact email, rendered as a tap-to-email link on your Krate page. It doesn't change where contact-form submissions go; those are emailed to your admin users. |
+| **Phone** | A public phone number, rendered as a tap-to-call link on your Krate page. |
 | **Street address** | Line 1 of your mailing address. |
-| **Street address 2** | Optional second line (suite, unit, etc.). |
+| **Suite, unit, floor** | Optional second line. |
 | **City** | City or locality. |
 | **State / Region** | State, province, or region. |
 | **Postal code** | ZIP or postal code. |
 | **Country** | Country name. |
-| **Email** | A public contact email — rendered as a tap-to-email link on your Krate page. |
-| **Phone** | A public phone number — rendered as a tap-to-call link on your Krate page. |
 | **Business hours** | Per-day opening hours (Monday–Sunday), with options for Closed and By appointment. |
 
 <Note>
-  Business Info is always available in the admin — it is not gated behind any feature flag. If you have a [Krate page](/content/krate-page), use the display toggles there (**Show contact email**, **Show contact phone number**, **Show business hours**, **Show business address**) to control which details appear publicly. Your business name and address also appear in transactional email footers regardless of the Krate page setting.
+  Business Info is always available in the admin. If you have a [Krate page](/content/krate-page), use its display toggles (**Show contact email**, **Show contact phone number**, **Show business hours**, **Show business address**) to control which details appear publicly. The same toggles decide what the AI assistant sees: a detail you hide on the Krate page is never given to it. Your business name and address also appear in transactional email footers regardless of the Krate page setting.
 </Note>
 
 ## Timezone

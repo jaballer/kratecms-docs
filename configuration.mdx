@@ -163,18 +163,19 @@ KrateCMS gives you control over your site's behavior, appearance, and security e
 
     | Setting | What it does |
     |---|---|
-    | **AI Chat Model** | The OpenAI model used for chat responses (for example, `gpt-4o`, `gpt-4o-mini`) |
+    | **Chat Model** | The OpenAI model used for chat responses and Agent mode (default `gpt-6-luna`) |
     | **Model Fallbacks** | Ordered list of fallback models if the primary model is unavailable |
     | **Temperature** | Controls response creativity; range 0–2, where 0 is deterministic and 2 is most creative |
     | **Max Tokens** | The maximum length of each AI response |
+    | **Agent Engine** | Which engine runs Agent mode: **Laravel AI** (current) or **Chat Completions** (previous), kept as a fallback |
+    | **Agent Reasoning** | How hard the model thinks before each Agent mode step, on the Laravel AI engine. More is slower and costs more. **Model default** uses each model's own default, which is **low** for the GPT-6 models |
     | **HTTP Timeout** | Seconds to wait for an OpenAI response before failing |
     | **HTTP Retries** | Number of automatic retries on transient API failures |
     | **HTTP Retry Delay (ms)** | Milliseconds to wait between retries |
     | **Verify SSL** | Whether to validate SSL certificates on outbound API calls |
-    | **AI Image Model** | The OpenAI model used for image generation (for example, `dall-e-3`) |
-    | **AI Image Quality** | Standard or HD output quality |
-    | **AI Image HTTP Timeout** | Seconds to wait for an image generation response |
-    | **API Read Allowed Hosts** | Allowlist of external hostnames the API Q&A mode is permitted to read |
+    | **Image Model** | The OpenAI model used for image generation (default `gpt-image-2.6-flare`) |
+    | **Image Quality** | Output quality. The choices depend on the image model; leave it on the model default unless you need a specific level |
+    | **Image HTTP Timeout** | Seconds to wait for an image generation response |
 
   </Accordion>
 

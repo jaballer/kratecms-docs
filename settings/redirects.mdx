@@ -1,0 +1,52 @@
+---
+title: "Keep old post and page addresses working with redirects"
+description: "See where old post and page addresses now lead, remove redirects you no longer want, and add your own from any old address."
+---
+
+When you change the permalink of a published post or page, KrateCMS keeps the old address working by sending visitors and search engines to the new one. The **Redirects** screen lists those redirects and lets you add your own, for example to point a link from your old website at a page here.
+
+## Getting there
+
+Navigate to **Settings → Redirects** in your admin sidebar, or go directly to `/admin/settings/redirects`.
+
+## Redirects KrateCMS adds for you
+
+Change the **Permalink** of a post or page that's live, save, and its old address is added here automatically, marked **Permalink changed**. Visitors who follow an old link land on the current page with a permanent (301) redirect, which also tells search engines to update their index.
+
+- **Only addresses that were live get a redirect.** Changing the permalink of a draft or a scheduled post adds nothing, since nobody could have linked to it.
+- **A redirect follows the post or page, not an address.** Change the permalink again and the old addresses all lead to the newest one, with no chains.
+- **A redirect pauses while its post or page isn't published.** The screen marks it **Not published, so this redirect is paused**, and the old address shows a "not found" page until you publish again.
+- **Deleting the post or page deletes its redirects.**
+
+<Note>
+  Permalinks changed before redirects existed weren't recorded, so those old addresses can't be brought back here. Add them by hand if you know them.
+</Note>
+
+## Add a redirect
+
+<Steps>
+  <Step title="Enter the old address">
+    In **Old address**, type the path that should redirect, starting with `/`, for example `/old-blog/my-post`.
+  </Step>
+  <Step title="Enter where it goes">
+    In **Goes to**, type the current address of a post (`/posts/…`) or page (`/…`) on your site. The redirect then follows that post or page, even if you change its permalink later.
+  </Step>
+  <Step title="Save">
+    The redirect is listed with **Added by hand**.
+  </Step>
+</Steps>
+
+A redirect is refused when:
+
+- The old address already has a redirect, or a live post or page already answers there (it would never be used).
+- A built-in part of your site uses that address, or it starts with `/api`.
+- It would loop back to itself.
+- **Goes to** isn't a post or page on your site. Redirects to other websites aren't supported.
+
+## Remove a redirect
+
+Click **Remove** beside it. The old address shows a "not found" page from then on. Use **Search old addresses** to find one in a long list.
+
+## Members-only content
+
+A redirect never reveals the new address of members-only content to someone who couldn't read it. On a members-only site, or for a members-only post, only signed-in members with a verified email are redirected; everyone else gets the "not found" page the old address would otherwise show.

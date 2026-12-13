@@ -54,6 +54,7 @@
               "settings/general",
               "settings/brand",
               "settings/menus",
+              "settings/redirects",
               "settings/media",
               "settings/tracking-tags",
               "settings/custom-domains",

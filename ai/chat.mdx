@@ -3,7 +3,7 @@ title: "Use AI chat to draft content and manage posts and pages"
 description: "Use KrateCMS's built-in AI assistant to draft content, ask writing questions, and take direct actions on your posts and pages — all from the admin."
 ---
 
-KrateCMS includes a built-in AI chat powered by OpenAI, accessible directly from your admin panel. You can use it to brainstorm ideas, draft and refine content, or switch into agent mode and let the AI take real actions on your posts and pages — creating, searching, fetching, and updating content on your behalf.
+KrateCMS includes a built-in AI chat powered by OpenAI, accessible directly from your admin panel. You can use it to brainstorm ideas, draft and refine content, or switch into agent mode and let the AI find, draft and update your posts and pages for you, with each change waiting for your confirmation.
 
 ## Opening AI chat
 
@@ -34,7 +34,7 @@ If a request fails — an expired session, a dropped connection, or a problem re
 
 ## Chat modes
 
-KrateCMS AI chat offers six modes. Pick a mode from the selector at the top of the chat panel — each one tunes the assistant for a different task. You can switch between modes within the same session.
+KrateCMS AI chat offers five modes. Pick a mode from the selector at the top of the chat panel — each one tunes the assistant for a different task. You can switch between modes within the same session.
 
 <Tabs>
   <Tab title="Chat">
@@ -71,11 +71,8 @@ KrateCMS AI chat offers six modes. Pick a mode from the selector at the top of t
     HTML button that says "Shop Now" with rounded corners and a hover state.
     ```
   </Tab>
-  <Tab title="API Q&A">
-    Lets you ask questions about JSON data from approved external URLs. Reference an endpoint inline with the `@` syntax — for example, `What's in @https://api.example.com/v1/products?` — and the assistant fetches the URL and answers from the JSON. Allowed hosts are configured by the platform operator under **Settings → Chat → API Read Allowed Hosts**.
-  </Tab>
   <Tab title="Agent">
-    Agent mode gives the AI the ability to take actions inside your KrateCMS site. Instead of just generating text, the AI can work with your posts **and your pages** directly through tool-calling. There's no separate mode for each — describe what you want and the assistant picks the right surface.
+    Agent mode lets the AI work on your site's posts **and pages** for you. There's no separate mode for each: describe what you want and the assistant picks the right one.
 
     **Actions available on posts:**
 
@@ -97,21 +94,57 @@ KrateCMS AI chat offers six modes. Pick a mode from the selector at the top of t
     | Create a page (saved as a draft) | Create pages |
     | Update a page | Edit pages |
 
-    There's no page equivalent of **Delete a post** — the agent can't delete a page, and it can't publish one either. A page it creates stays a draft until you publish it yourself.
+    The agent can't delete anything, and it can't publish a page. Anything it creates is saved as a **draft**.
 
-    **Two limits are worth knowing before you ask for a page edit:**
+    ### You confirm every change
+
+    The agent never saves on its own. When it wants to create or update a post or page, it shows a card in the chat with what it plans to change, marked **Awaiting confirmation**:
+
+    - Click **Confirm** to save the change. The card then shows **Confirmed**, and for something new, a link to open it in the editor.
+    - Click **Cancel** to drop it. Nothing is saved.
+
+    Until you click one of them, nothing on your site has changed. A few things to know:
+
+    - **Unanswered cards expire after 24 hours.** An expired card saves nothing; ask again if you still want the change.
+    - **Your permissions are checked again when you confirm.** If you lost access in the meantime, the change is refused.
+    - **An update goes stale if the post or page changes first.** If you (or someone else, or another confirmed change) edit it after the agent proposed its update, confirming is refused so it can't overwrite the newer version. Ask the agent to try again.
+    - **The agent learns what you chose with your next message.** Confirming doesn't send it anything. For a multi-step request, such as "create a page, then link to it from the About page", confirm the first card and then tell the agent to continue.
+    - **One reply proposes at most 10 changes.**
+
+    If you have permission to publish posts, you can ask the agent to publish an existing post. That also comes as a card: the post goes live only when you click **Confirm**. Without publish permission the agent refuses and tells you. Authors and contributors can only change their own posts, exactly as in the editor.
+
+    ### Undo an AI edit
+
+    When you confirm an update to an existing post or page, KrateCMS keeps a copy of what it replaced. Open that post or page in the editor and look for **Recent AI edits**: it lists the latest changes, which fields each one touched, when, and who made it. Click **Restore** to put those fields back the way they were. Only the fields the agent changed are restored; everything else stays as it is now.
+
+    Anyone who can edit the post or page can restore it. Copies are kept for 90 days.
+
+    ### Building pages
+
+    The agent can build a new page from the same modules you use in the page editor, such as a hero, text, columns, call to action and FAQ accordion, or write a simple page as one block of text. Two exceptions: it can't add a [Custom HTML](/content/pages#custom-html) module, and it can't pick images from your media library. Add those yourself in the editor after you confirm the draft. It also won't link to a page that doesn't exist or isn't published.
 
     <Warning>
-      **The agent can only rewrite a page whose body is plain rich text.** Asking it to change the content of a page that contains any other block — an image, a contact form, a call to action, or even a text block carrying a full width, anchor ID, or CSS class — is refused, and **nothing on the page changes**. Replacing the body would collapse those blocks into a single text block and lose their settings, so the agent declines rather than risk it.
+      **The agent can only rewrite the body of a page that is a single block of plain text.** If a page contains any other module (an image, columns, a contact form, a call to action) or a text block with a full width, anchor ID or CSS class, it refuses to change the body, because replacing it would collapse those modules into one text block. **Nothing on the page changes.**
 
-      It will tell you so, and the rest of the page is still fair game: **title**, **excerpt**, **meta title**, **meta description**, and **hide title** all update normally. To change the body of a page like that, use the page editor.
+      The rest of the page is still fair game: **title**, **excerpt**, **meta title**, **meta description** and **hide title** all update normally. To change the body of a page like that, use the page editor.
     </Warning>
 
     <Note>
-      **Page search doesn't read page bodies.** It matches the **title**, **excerpt**, and **slug** only — a page's body lives in structured blocks rather than one searchable text field. If you search for a phrase you know appears inside a page and get nothing back, that's this limit rather than a broken tool. Search for the page's title instead, or find it in **Pages**.
+      **Page search doesn't read page bodies.** It matches the **title**, **excerpt** and **slug** only. If you search for a phrase you know is inside a page and get nothing back, search for the page's title instead, or find it in **Pages**.
 
-      Post search is different — it covers post title and content.
+      Post search covers post titles and content.
     </Note>
+
+    ### What the agent knows about your business
+
+    The agent writes from the details you've given KrateCMS, so the pages and posts it drafts describe your business correctly. It reads:
+
+    - Your **site name**, and your site description from [General settings](/settings/general).
+    - From [Business Info](/settings/general#business-info): **What your business does** (used instead of the site description when you fill it in), **Industry** and **Business type**, and your business name.
+    - Your address, email, phone and hours, but only the ones you show on your [Krate page](/content/krate-page). A detail you hide there is never given to the agent.
+    - Your [brand voice](/settings/general#brand-voice): who you write for, your tone, words to use and avoid, claims never to make, and a sample paragraph.
+
+    The more of this you fill in, the less you need to repeat in every prompt. The agent is told not to invent facts, so if a detail it needs is missing, fill it in on Business Info rather than expecting it to guess.
 
     **Example prompts:**
 
@@ -120,28 +153,16 @@ KrateCMS AI chat offers six modes. Pick a mode from the selector at the top of t
     ```
 
     ```text
-    Search for posts about product launches.
+    Create a draft post titled "Year in Review" with an introduction about our team's highlights.
     ```
 
     ```text
-    Create a new draft post titled "Year in Review" with an introduction about our team's highlights.
-    ```
-
-    ```text
-    Draft a new "Shipping & Returns" page covering our 30-day policy.
+    Build a "Shipping & Returns" page with a short intro, three columns for shipping, returns and exchanges, and an FAQ.
     ```
 
     <Note>
       You only see the tools your role allows. Contributors and authors work with posts but not pages; editors and above get both. A viewer has no agent tools at all, so agent mode has nothing to offer them.
     </Note>
-
-    <Warning>
-      Agent mode actions are real — they create and update actual content in your CMS. Anything the agent **creates** is saved as a **draft**, posts and pages alike, so new content never appears on your site unreviewed.
-
-      **Updating is different.** If you have permission to publish a post, the agent can publish an existing one for you when you ask it to — say "publish the Year in Review post" and it goes live. Without that permission it refuses and tells you, rather than quietly saving a draft. Pages can't be published this way at all.
-
-      Authors and contributors can only act on their own posts, exactly as in the editor.
-    </Warning>
   </Tab>
 </Tabs>
 
@@ -164,10 +185,11 @@ The AI agent operates entirely within your tenant's content. It can only see and
   <Accordion title="Use chat mode to draft, then copy into the editor">
     AI chat is a great place to generate raw content. Once you have something you like, copy it into the post editor and refine it before publishing.
   </Accordion>
-  <Accordion title="In agent mode, review before publishing">
-    Anything the AI creates is saved as a draft. Open it in the editor to review and adjust before making it live.
-
-    Be deliberate about asking it to publish, though — if you have publish permission, "publish that post" does exactly that, with no preview step in between.
+  <Accordion title="In agent mode, read the card before you confirm">
+    Each change the agent proposes waits on a card until you click **Confirm**. Read what it plans to change first. Anything it creates is saved as a draft, so open it in the editor to review and adjust before you publish it. If you confirm an update you didn't want, use **Restore** under **Recent AI edits** on that post or page.
+  </Accordion>
+  <Accordion title="Fill in Business Info first">
+    The agent drafts from your Business Info and brand voice. A few minutes on **Settings → Business Info** saves you from repeating what you do, who you serve and how you sound in every prompt.
   </Accordion>
   <Accordion title="Iterate on responses">
     If the first response isn't quite right, follow up with a refinement. For example: "Make that shorter" or "Change the tone to be more formal" — the AI retains the conversation context.
@@ -184,7 +206,7 @@ The AI agent operates entirely within your tenant's content. It can only see and
     Switch to agent mode to list, search, or fetch posts and pages without leaving the chat. Useful for quickly finding a specific piece of content to reference or update.
   </Card>
   <Card title="Bulk updates" icon="pencil">
-    Ask the agent to update a post's content in one step — paste the new text and let the AI handle saving it, so you skip navigating to the editor.
+    Ask the agent to update a post's content: paste the new text, check the card it shows you, and click **Confirm**, without opening the editor.
   </Card>
   <Card title="Brainstorming" icon="lightbulb">
     Use chat mode to explore angles for a topic, generate SEO-friendly title variants, or workshop a call-to-action before writing the full post.

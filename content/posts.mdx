@@ -11,7 +11,7 @@ Navigate to **Admin → Posts → New Post** (or go directly to `/admin/posts/cr
 
 <Steps>
   <Step title="Add a title">
-    Enter your post title in the **Title** field. KrateCMS automatically generates a URL slug from the title — for example, a title of "Welcome to Our Blog" becomes `/posts/welcome-to-our-blog`. The slug is generated for you and is not editable from the post editor; if you need a different URL, change the title.
+    Enter your post title in the **Title** field. Leave the **Permalink** field blank and KrateCMS builds the address from the title. For example, "Welcome to Our Blog" becomes `/posts/welcome-to-our-blog`. To choose your own, type it in **Permalink** (lowercase letters, numbers and hyphens, and not only numbers). See [Post addresses](#post-addresses).
   </Step>
   <Step title="Write your content">
     The **Content** field uses the Tiptap rich-text editor. You can format text, add headings, insert links, and create lists. To add images directly in the body, use the editor's image button (which opens the media picker — upload a new file or choose one from your media library), drag an image file into the editor, or paste one from your clipboard — the file uploads to your site's storage and is inserted inline.
@@ -85,6 +85,10 @@ A typical workflow looks like this:
 
 You can return a published post to draft at any time by editing the post and changing its status back to **Draft**.
 
+### Preview before you publish
+
+On a saved post, the action bar links to the post's public address. It reads **View Post** when the post is live and **Preview Post** while it's a draft or scheduled. Only people who can edit the post can open the preview. A strip at the top marks it as a **Draft preview** or **Scheduled preview**, and your analytics tags don't count the visit.
+
 ## Manage existing posts
 
 Go to **Admin → Posts** (`/admin/posts`) to see all of your posts in a single list. From this view you can:
@@ -95,23 +99,33 @@ Go to **Admin → Posts** (`/admin/posts`) to see all of your posts in a single 
 
 ## How posts appear to readers
 
-Once published, each post is available at its slug-based URL (for example, `/posts/my-post-title`). KrateCMS automatically adds **previous** and **next** navigation links at the bottom of each post, so readers can move through your content in chronological order without returning to the homepage.
+Once published, each post is available at its address (for example, `/posts/my-post-title`). KrateCMS automatically adds **previous** and **next** navigation links at the bottom of each post, so readers can move through your content in chronological order without returning to the homepage.
 
 Category filter tabs appear on the public homepage feed, letting readers browse posts by type (text, audio, video, or uncategorized).
+
+Beside each post, a sidebar offers a search box and your five newest other published posts. On large screens it sits next to the article and stays in view as readers scroll; on smaller screens it follows the article. To restyle it, target `.post-sidebar` in your [Custom CSS](/settings/brand#custom-css).
+
+Published posts that anyone can read end with a share button. On a phone or tablet that supports it, it opens the device's share sheet; elsewhere it offers copy link, Facebook, X, LinkedIn and email. It doesn't appear on drafts, scheduled posts, members-only posts or a members-only site. To hide it, add `.post-share { display: none; }` to your Custom CSS.
+
+## Post addresses
+
+A post's address comes from its **Permalink**: `/posts/` followed by the permalink. When you create a post, leave **Permalink** blank to build it from the title. After that, changing the title never changes the address, so links to the post keep working when you reword the headline.
+
+To change the address, edit **Permalink** and save. If the post is live, the old address keeps working: visitors and search engines are sent to the new one with a permanent redirect. You can see and remove these on the [Redirects](/settings/redirects) screen.
 
 ## Content security
 
 KrateCMS sanitizes post HTML at **render time** before showing it to readers, using HTMLPurifier. This means that any unsafe or potentially harmful markup — whether pasted from an external source or entered manually — is cleaned out before the post is displayed on a public page. Stored content may still contain the raw HTML you pasted; the protection is applied on the way out.
 
 <Note>
-  The editor may display pasted content differently from how it will appear to readers. Always preview your post after publishing to confirm the layout looks as expected.
+  The editor may display pasted content differently from how it will appear to readers. Use **Preview Post** before you publish to confirm the layout looks as expected.
 </Note>
 
 ## Post fields reference
 
 <AccordionGroup>
   <Accordion title="Title">
-    Required. The headline of the post (up to 255 characters). Used to generate the URL slug and appears as the page heading on the published post.
+    Required. The headline of the post (up to 255 characters). Appears as the page heading on the published post, and builds the address when you leave **Permalink** blank on a new post.
   </Accordion>
   <Accordion title="Content">
     Required. The full body of the post, edited in the Tiptap rich-text editor. Supports formatted text, headings, links, lists, and inline images. Images can be uploaded straight into the body via the toolbar button, drag-and-drop, or paste; select an inserted image to edit its alt text and title in place, or mark it decorative.
