@@ -3,7 +3,7 @@ title: "Connect an AI assistant to your site with MCP"
 description: "Let Claude or another MCP client read and manage your posts, pages, release notes, and media library directly, using the same permissions and tenant scoping as the admin."
 ---
 
-KrateCMS ships a built-in [Model Context Protocol](https://modelcontextprotocol.io) server. Connect an MCP client — Claude Desktop, Claude in Cowork, or any other — and it can read and manage your **posts**, **release notes**, and **media library**, create draft **pages**, and read your **site profile**, without you pasting content back and forth.
+KrateCMS ships a built-in [Model Context Protocol](https://modelcontextprotocol.io) server. Connect an MCP client — Claude Desktop, Claude in Cowork, or any other — and it can read and manage your **posts**, **release notes**, and **media library**, find, read, create and update **pages**, and read your **site profile**, without you pasting content back and forth.
 
 Everything the assistant does runs through the same permission, validation, and tenant-scoping rules as a signed-in user. It can't do anything the account behind its token couldn't do by hand.
 
@@ -61,9 +61,21 @@ In Cowork, the two values are configured as `KRATECMS_API_URL` (your site's base
 
 | Tool | What it does | Permission needed |
 |---|---|---|
+| `list_pages` | List your pages, newest first, optionally only published or drafts | View pages |
+| `search_pages` | Find pages by a word in their title, excerpt or address (not the body text) | View pages |
+| `get_page` | Read one page: a plain text page as Markdown, a module page as a numbered list of its modules | View pages |
 | `create_page` | Create a page from page modules, or from Markdown as one text block | Create pages |
+| `update_page` | Change an existing page's title, excerpt, SEO fields or body | Edit pages |
 
-A page created over MCP is always saved as a **draft** and is saved right away, with no confirmation card (unlike [Agent mode](/ai/chat) in the admin chat). It uses the same modules and checks as Agent mode: it can't add a Custom HTML module or pick images from your media library, and it refuses a link to a page that doesn't exist or isn't published. There are no MCP tools to read, update or publish pages yet.
+Ask the assistant to change "our About page" and it finds the page, reads it, and updates it rather than making a second copy. Page tools use the same modules and checks as [Agent mode](/ai/chat): they can't add or edit a Custom HTML module or pick images from your media library, and they refuse a link to a page that doesn't exist or isn't published.
+
+`update_page` changes a page built from modules one module at a time, so it can edit a hero's heading, add an FAQ section or move a module without touching the rest. On a page that is one block of plain text, it can also replace the whole body.
+
+<Warning>
+  **Changes over MCP are saved right away, with no confirmation card.** A new page is always a **draft**. An update keeps the page's status, so editing a **published** page changes the live page at once. Every update that changes something leaves a copy of what it replaced in the page editor's **Recent changes** panel, where anyone who can edit the page can restore it.
+</Warning>
+
+Pages can't be published or deleted over MCP. Do that in the page editor.
 
 ### Site profile
 
@@ -117,7 +129,7 @@ The token's user, roles, and site govern every call:
 - Authors and contributors can only update or delete **their own** posts, exactly as in the editor.
 - Media tools need the **Media** permission (editor and above); there's no per-asset ownership.
 - Attaching an image or track is gated on *both* post-edit and media permissions, since it reaches across two resources.
-- `create_page` needs the **Create pages** permission (editors and above). The **agent** role has no page permissions, so a token for an agent-role account can't create pages.
+- Page tools need the matching page permission (**View**, **Create** or **Edit pages**; editors and above hold all three). The **agent** role has no page permissions, so a token for an agent-role account can't use the page tools.
 
 ## Rate limits
 
