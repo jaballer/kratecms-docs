@@ -115,19 +115,19 @@ KrateCMS AI chat offers five modes. Pick a mode from the selector at the top of 
 
     ### Undo an AI edit
 
-    When you confirm an update to an existing post or page, KrateCMS keeps a copy of what it replaced. Open that post or page in the editor and look for **Recent AI edits**: it lists the latest changes, which fields each one touched, when, and who made it. Click **Restore** to put those fields back the way they were. Only the fields the agent changed are restored; everything else stays as it is now.
+    When you confirm an update to an existing post or page, KrateCMS keeps a copy of what it replaced. Open that post or page in the editor and look for **Recent changes**: it lists the latest saves, which fields each one touched, when, who made it, and where it came from (the agent, the editor, the API or an MCP connector). Click **Restore** to put those fields back the way they were. Only the fields that save changed are restored; everything else stays as it is now. A restore is itself listed, so you can undo it too.
 
-    Anyone who can edit the post or page can restore it. Copies are kept for 90 days.
+    Anyone who can edit the post or page can restore it. Copies are kept for 90 days. Featured image, audio and author changes aren't kept.
 
     ### Building pages
 
     The agent can build a new page from the same modules you use in the page editor, such as a hero, text, columns, call to action and FAQ accordion, or write a simple page as one block of text. Two exceptions: it can't add a [Custom HTML](/content/pages#custom-html) module, and it can't pick images from your media library. Add those yourself in the editor after you confirm the draft. It also won't link to a page that doesn't exist or isn't published.
 
-    <Warning>
-      **The agent can only rewrite the body of a page that is a single block of plain text.** If a page contains any other module (an image, columns, a contact form, a call to action) or a text block with a full width, anchor ID or CSS class, it refuses to change the body, because replacing it would collapse those modules into one text block. **Nothing on the page changes.**
+    The agent can also edit an existing page built from modules, one module at a time: change a module's text, add a module, remove one, or move one to a new spot. Ask for the change in plain words, such as "add an FAQ to the services page" or "shorten the hero heading on the home page". Everything else on the page stays as it is, and the change still waits for your **Confirm**. The same limits apply: it can't edit a Custom HTML module or pick images from your media library.
 
-      The rest of the page is still fair game: **title**, **excerpt**, **meta title**, **meta description** and **hide title** all update normally. To change the body of a page like that, use the page editor.
-    </Warning>
+    <Note>
+      **Rewriting a whole page body in one go only works on a plain-text page.** If you ask the agent to replace all of a page's text and the page has other modules (an image, columns, a contact form, a call to action) or a text block with a full width, anchor ID or CSS class, it refuses the rewrite, so nothing gets collapsed into one block of text. Ask it to change the modules you want instead. The **title**, **excerpt**, **meta title**, **meta description** and **hide title** update normally on any page.
+    </Note>
 
     <Note>
       **Page search doesn't read page bodies.** It matches the **title**, **excerpt** and **slug** only. If you search for a phrase you know is inside a page and get nothing back, search for the page's title instead, or find it in **Pages**.
@@ -186,7 +186,7 @@ The AI agent operates entirely within your tenant's content. It can only see and
     AI chat is a great place to generate raw content. Once you have something you like, copy it into the post editor and refine it before publishing.
   </Accordion>
   <Accordion title="In agent mode, read the card before you confirm">
-    Each change the agent proposes waits on a card until you click **Confirm**. Read what it plans to change first. Anything it creates is saved as a draft, so open it in the editor to review and adjust before you publish it. If you confirm an update you didn't want, use **Restore** under **Recent AI edits** on that post or page.
+    Each change the agent proposes waits on a card until you click **Confirm**. Read what it plans to change first. Anything it creates is saved as a draft, so open it in the editor to review and adjust before you publish it. If you confirm an update you didn't want, use **Restore** under **Recent changes** on that post or page.
   </Accordion>
   <Accordion title="Fill in Business Info first">
     The agent drafts from your Business Info and brand voice. A few minutes on **Settings → Business Info** saves you from repeating what you do, who you serve and how you sound in every prompt.
