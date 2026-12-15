@@ -69,7 +69,7 @@ In Cowork, the two values are configured as `KRATECMS_API_URL` (your site's base
 
 Ask the assistant to change "our About page" and it finds the page, reads it, and updates it rather than making a second copy. Page tools use the same modules and checks as [Agent mode](/ai/chat): they can't add or edit a Custom HTML module or pick images from your media library, and they refuse a link to a page that doesn't exist or isn't published.
 
-`update_page` changes a page built from modules one module at a time, so it can edit a hero's heading, add an FAQ section or move a module without touching the rest. On a page that is one block of plain text, it can also replace the whole body.
+`update_page` changes a page built from modules one module at a time, so it can edit a hero's heading, add an FAQ section or move a module without touching the rest. On a page that is one block of plain text, it can also replace the whole body. It can also disable a module, which keeps it on the page but hides it from visitors, or enable it again; `get_page` marks a disabled module so the assistant knows visitors don't see it.
 
 <Warning>
   **Changes over MCP are saved right away, with no confirmation card.** A new page is always a **draft**. An update keeps the page's status, so editing a **published** page changes the live page at once. Every update that changes something leaves a copy of what it replaced in the page editor's **Recent changes** panel, where anyone who can edit the page can restore it.
