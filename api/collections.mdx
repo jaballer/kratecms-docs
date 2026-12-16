@@ -1,0 +1,166 @@
+---
+title: "Collections API: read collections and read and write entries"
+description: "Reference for the KrateCMS collection endpoints: list your collections and their fields, list and get entries, create an entry, and update one."
+---
+
+The Collections API exposes your [collections](/content/collections): what each one holds, and the entries in it. All paths are prefixed with `/api/v1` and are scoped to the site domain you send the request to.
+
+<Warning>
+  **Every collection endpoint needs a Bearer token.** Reading needs the **View pages** permission, creating an entry **Create pages**, and changing one **Edit pages**. Publishing an entry also needs permission to publish entries, which editors and above have.
+</Warning>
+
+<Note>
+  There is no delete endpoint, and collections themselves are added in the admin. Values are checked with the entry editor's own rules, so the API accepts exactly what the editor accepts.
+</Note>
+
+---
+
+## GET /api/v1/collections
+
+Returns every collection on your site, ordered by name, with the fields an entry takes. Not paginated.
+
+Each field lists its `key` (what you send in `fields`), `label`, `type`, whether it is `required`, its `options` for a choice field, and `value_format`: the exact form a write must use, such as "a date string in YYYY-MM-DD form".
+
+```bash
+curl "https://acme.yoursite.com/api/v1/collections" \
+  -H "Authorization: Bearer <your-token>" \
+  -H "Accept: application/json"
+```
+
+A shortened response (the Team collection has more fields than the two shown):
+
+```json
+{
+  "data": [
+    {
+      "id": 3,
+      "handle": "team",
+      "name": "Team",
+      "singular_name": "Team member",
+      "title_label": "Name",
+      "sort_mode": "manual",
+      "fields": [
+        { "key": "role", "label": "Role", "type": "text", "required": true, "options": [], "help": null, "value_format": "a string of one line, up to 500 characters" },
+        { "key": "photo", "label": "Photo", "type": "image", "required": false, "options": [], "help": null, "value_format": "the integer id of an image in this site's media library" }
+      ],
+      "links": {
+        "self": "https://acme.yoursite.com/api/v1/collections/team",
+        "entries": "https://acme.yoursite.com/api/v1/collections/team/entries"
+      }
+    }
+  ]
+}
+```
+
+## GET /api/v1/collections/{handle}
+
+Returns one collection, in the same shape. The handle is the one in the collection's admin address, such as `team` or `menu-items`.
+
+---
+
+## GET /api/v1/collections/{handle}/entries
+
+Returns a page of the collection's entries, in the collection's own order. Each entry's `fields` holds every visible field, `null` when empty. Its `status` is `draft`, `published` or `scheduled` (published, with a publish date still to come).
+
+<ParamField query="status" type="string">
+  `all` (the default), `published`, `scheduled` (published with a publish date still to come) or `draft`.
+</ParamField>
+
+<ParamField query="per_page" type="integer">
+  Entries per page. Defaults to `15`; maximum `100`.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  Page number. Defaults to `1`.
+</ParamField>
+
+<Note>
+  A token without **Edit pages** only ever sees live entries: published, with a publish date that has come.
+</Note>
+
+```json
+{
+  "data": [
+    {
+      "id": 41,
+      "collection": "team",
+      "title": "Sam Rivera",
+      "slug": "sam-rivera",
+      "status": "published",
+      "excerpt": "Runs the front of house.",
+      "fields": { "role": "Manager", "photo": 118, "bio": null, "email": null, "phone": null, "linkedin": null },
+      "featured_image_media_id": null,
+      "position": 2,
+      "published_at": "2027-01-14T17:00:00.000000Z",
+      "created_at": "2027-01-14T16:58:00.000000Z",
+      "updated_at": "2027-01-14T17:00:00.000000Z",
+      "links": { "self": "https://acme.yoursite.com/api/v1/collections/team/entries/41" }
+    }
+  ],
+  "meta": {
+    "current_page": 1,
+    "last_page": 1,
+    "per_page": 15,
+    "total": 1
+  },
+  "links": {
+    "self": "https://acme.yoursite.com/api/v1/collections/team/entries",
+    "first": "https://acme.yoursite.com/api/v1/collections/team/entries?page=1",
+    "last": "https://acme.yoursite.com/api/v1/collections/team/entries?page=1",
+    "prev": null,
+    "next": null
+  }
+}
+```
+
+## GET /api/v1/collections/{handle}/entries/{id}
+
+Returns one entry. A token without **Edit pages** gets `404` for an entry that isn't live.
+
+---
+
+## POST /api/v1/collections/{handle}/entries
+
+Creates an entry and returns it with `201`.
+
+<ParamField body="title" type="string" required>
+  The entry's title.
+</ParamField>
+
+<ParamField body="fields" type="object">
+  Values by field key, each in the form its `value_format` names. A key the collection doesn't have is refused.
+</ParamField>
+
+<ParamField body="status" type="string">
+  `draft` (the default) or `published`.
+</ParamField>
+
+<ParamField body="excerpt" type="string">
+  The short summary shown in lists.
+</ParamField>
+
+<ParamField body="position" type="integer">
+  Place in a hand-ordered collection; lower comes first. Left out, the entry goes last.
+</ParamField>
+
+<ParamField body="featured_image_media_id" type="integer">
+  The id of an image in your [media library](/api/media).
+</ParamField>
+
+Text is trimmed, and an empty string counts as no value, exactly as in the editor.
+
+```bash
+curl -X POST "https://acme.yoursite.com/api/v1/collections/team/entries" \
+  -H "Authorization: Bearer <your-token>" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"title": "Sam Rivera", "fields": {"role": "Manager"}}'
+```
+
+A value that doesn't fit its field returns `422` with an error under its key, such as `fields.role`.
+
+## PATCH /api/v1/collections/{handle}/entries/{id}
+
+Changes only what you send, and in `fields` only the fields you send. Send `null` or `""` to empty a value, and a `featured_image_media_id` of `0` or `null` to remove the featured image. The whole entry is then checked, so a required field can't be emptied.
+
+Each change shows in the entry's **Recent changes** in the admin, marked as coming from the API, where it can be restored. A featured image change isn't kept there, as in the editor.
