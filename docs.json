@@ -35,6 +35,7 @@
             "pages": [
               "content/posts",
               "content/pages",
+              "content/collections",
               "content/homepage",
               "content/krate-page",
               "content/media",
@@ -88,6 +89,7 @@
             "pages": [
               "api/posts",
               "api/media",
+              "api/collections",
               "api/release-notes"
             ]
           }

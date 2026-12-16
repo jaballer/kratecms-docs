@@ -77,11 +77,30 @@ Ask the assistant to change "our About page" and it finds the page, reads it, an
 
 Pages can't be published or deleted over MCP. Do that in the page editor.
 
+### Collections
+
+| Tool | What it does | Permission needed |
+|---|---|---|
+| `list_collections` | List your [collections](/content/collections) with their published and draft entry counts | View pages |
+| `describe_collection` | Read one collection's fields and the exact form each value takes | View pages |
+| `list_entries` | List a collection's entries in its own order | View pages |
+| `search_entries` | Find entries by a word in their title, summary or field values | View pages |
+| `get_entry` | Read one entry | View pages |
+| `create_entry` | Add an entry, as a draft unless you ask for it published | Create pages, plus permission to publish entries to publish |
+| `update_entry` | Change an entry's title, fields, summary, status, position or featured image | Edit pages |
+| `create_collection` | Add a collection from a preset, such as Team or FAQs | Edit settings |
+
+Entries are checked with the entry editor's own rules, so an assistant can't save a value the editor would refuse. Image fields take the id of an image in your media library; use `list_media` to find one. To show a collection on a page, the assistant adds a Collection list module with `create_page` or `update_page`.
+
+<Warning>
+  **Entry changes over MCP are saved right away.** An update to a published entry changes your live site at once. Each one is listed in the entry's **Recent changes**, where it can be restored. Entries can't be deleted over MCP.
+</Warning>
+
 ### Site profile
 
 | Tool | What it does | Permission needed |
 |---|---|---|
-| `get_site_profile` | Read what your site says about your business: site name and description, [Business Info](/settings/general#business-info) including industry and business type, and your [brand voice](/settings/general#brand-voice) | Create posts |
+| `get_site_profile` | Read what your site says about your business: site name and description, [Business Info](/settings/general#business-info) including industry and business type, your [brand voice](/settings/general#brand-voice), and (if you can view pages) your collections | Create posts |
 
 Ask your assistant to call `get_site_profile` before it drafts anything, so it writes from your facts and in your voice. It's read-only. Contact details and hours you hide on your [Krate page](/content/krate-page) are left out, just as they are for the admin chat.
 

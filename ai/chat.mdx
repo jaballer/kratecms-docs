@@ -94,7 +94,16 @@ KrateCMS AI chat offers five modes. Pick a mode from the selector at the top of 
     | Create a page (saved as a draft) | Create pages |
     | Update a page | Edit pages |
 
-    The agent can't delete anything, and it can't publish a page. Anything it creates is saved as a **draft**.
+    **Actions available on [collections](/content/collections):**
+
+    | Action | Permission needed |
+    |---|---|
+    | List collections and read their fields | View pages |
+    | List, search and get entries | View pages |
+    | Create an entry (a draft unless you ask it to publish) | Create pages, and permission to publish entries to publish |
+    | Update an entry | Edit pages |
+
+    The agent can't delete anything, and it can't publish a page. Pages and posts it creates are saved as **drafts**, and so are entries unless you ask it to publish one.
 
     ### You confirm every change
 
@@ -123,6 +132,8 @@ KrateCMS AI chat offers five modes. Pick a mode from the selector at the top of 
 
     The agent can build a new page from the same modules you use in the page editor, such as a hero, text, columns, call to action and FAQ accordion, or write a simple page as one block of text. Two exceptions: it can't add a [Custom HTML](/content/pages#custom-html) module, and it can't pick images from your media library. Add those yourself in the editor after you confirm the draft. It also won't link to a page that doesn't exist or isn't published.
 
+    It can also add a [Collection list](/content/collections#show-a-collection-on-a-page) module to show one of your collections, such as your team on the About page. It names only collections your site has, and lists the entries rather than copying them into the page, so the page stays up to date as entries change.
+
     The agent can also edit an existing page built from modules, one module at a time: change a module's text, add a module, remove one, move one to a new spot, or disable one so it stays on the page but visitors don't see it. Ask for the change in plain words, such as "add an FAQ to the services page" or "shorten the hero heading on the home page". Everything else on the page stays as it is, and the change still waits for your **Confirm**. The same limits apply: it can't edit a Custom HTML module or pick images from your media library.
 
     <Note>
@@ -143,6 +154,7 @@ KrateCMS AI chat offers five modes. Pick a mode from the selector at the top of 
     - From [Business Info](/settings/general#business-info): **What your business does** (used instead of the site description when you fill it in), **Industry** and **Business type**, and your business name.
     - Your address, email, phone and hours, but only the ones you show on your [Krate page](/content/krate-page). A detail you hide there is never given to the agent.
     - Your [brand voice](/settings/general#brand-voice): who you write for, your tone, words to use and avoid, claims never to make, and a sample paragraph.
+    - The names of your [collections](/content/collections) and how many published entries each has, if you can view pages. That's how it knows a new team member or FAQ belongs in its collection.
 
     The more of this you fill in, the less you need to repeat in every prompt. The agent is told not to invent facts, so if a detail it needs is missing, fill it in on Business Info rather than expecting it to guess.
 
@@ -161,7 +173,7 @@ KrateCMS AI chat offers five modes. Pick a mode from the selector at the top of 
     ```
 
     <Note>
-      You only see the tools your role allows. Contributors and authors work with posts but not pages; editors and above get both. A viewer has no agent tools at all, so agent mode has nothing to offer them.
+      You only see the tools your role allows. Contributors and authors work with posts but not pages or collections; editors and above get all three. A viewer has no agent tools at all, so agent mode has nothing to offer them.
     </Note>
   </Tab>
 </Tabs>
