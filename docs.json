@@ -35,6 +35,7 @@
             "pages": [
               "content/posts",
               "content/pages",
+              "content/collections",
               "content/homepage",
               "content/krate-page",
               "content/media",
@@ -67,7 +68,6 @@
             "pages": [
               "integrations/mcp",
               "integrations/n8n",
-              "integrations/stripe",
               "integrations/email"
             ]
           }
@@ -88,11 +88,18 @@
             "pages": [
               "api/posts",
               "api/media",
+              "api/collections",
               "api/release-notes"
             ]
           }
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/integrations/stripe",
+      "destination": "/settings/billing"
+    }
+  ]
 }

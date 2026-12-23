@@ -1,0 +1,100 @@
+---
+title: "Keep your own kinds of content in collections"
+description: "Collections hold content your site keeps as a list, such as services, team members, testimonials or FAQs. Each item is an entry with its own fields, and a page can show any collection with the Collection list module."
+---
+
+A **collection** is a kind of content your site keeps as a list, such as your services, your team or your FAQs. Each item in it is an **entry**, and every entry has the same fields: a team member has a name, a role, a photo and a bio, while an FAQ has a question and an answer.
+
+Write each entry once and show it on any page with the [Collection list](#show-a-collection-on-a-page) module. When you add, change or reorder an entry, every page that lists the collection updates by itself.
+
+Posts and pages work just as they always have. Collections are for the other kinds of content your site keeps as a list.
+
+<Note>
+  Collections come with the [Website and Built for you plans](/settings/billing). The free trial doesn't include them.
+</Note>
+
+## Open your collections
+
+Go to **Collections** in the admin sidebar, or go directly to `/admin/collections`. The list shows each collection, how many entries it has and which pages show it.
+
+<Note>
+  Anyone who can view pages can open collections and their entries. Adding or removing a collection needs settings access, which admins have.
+</Note>
+
+## Add a collection
+
+<Steps>
+  <Step title="Pick a preset">
+    Click **Add Collection** and choose the preset closest to what you need. Each one comes with the fields that kind of content usually needs.
+  </Step>
+  <Step title="Name it">
+    Type a **Name** if you want a different one, such as "Our people" instead of "Team". Leave it blank to use the preset's name. **Custom** needs a name.
+  </Step>
+  <Step title="Click Add collection">
+    The new collection is empty and ready for entries.
+  </Step>
+</Steps>
+
+| Preset | One entry is | Fields |
+|---|---|---|
+| **Services** | a service | Summary, Price, Details, Image |
+| **Team** | a team member | Role (required), Photo, Bio, Email, Phone, LinkedIn |
+| **Testimonials** | a testimonial | Quote (required), Role or company, Photo, Rating |
+| **FAQs** | a question | Answer (required), Category |
+| **Events** | an event | Date (required), Time, End date, Location, Details, Tickets link, Image |
+| **Projects** | a project | Client, Year, Summary, Details, Image, Project link |
+| **Locations** | a location | Street address (required), City, State or region, Postal code, Phone, Email, Hours, Map link, Image |
+| **Menu items** | a dish or drink | Description, Price, Menu section, Dietary, Available, Image |
+| **Custom** | whatever you choose | None. You add your own |
+
+Every entry also has a title, shown under a label that fits the collection, such as **Name** for a team member or **Question** for an FAQ.
+
+## Change a collection's fields
+
+Open **Settings** on a collection to rename it, change the order of its entries, and add, rename, reorder or hide fields. Each field can have help text and can be required. A hidden field keeps its values, and they come back when you show it again. Changing settings needs settings access.
+
+## Give each entry its own page
+
+In a collection's **Settings**, tick **Give each published entry its own page** and choose the first word of the address. An entry of your Team collection could then live at `/team/sam-rivera`. The page shows the entry's title, image, summary and fields, search engines can find it, and Collection lists link to it.
+
+If you publish a page whose address is that same word, such as `/team`, it becomes the collection's main page and entry pages link back to it. If you later change an address, visitors who use the old one are sent to the new one.
+
+## Remove a collection
+
+You can remove a collection with **Remove**, but only while it has no entries and no page lists it.
+
+## Add and edit entries
+
+Open a collection to see its entries, then click **New entry**.
+
+- **Title and fields.** Fill in the title and the collection's fields. A required field must have a value before you can save. **Formatted text** fields, such as a bio or an answer, take Markdown: `**bold**`, `*italics*`, `[a link](https://example.com)` and lists starting with `- `.
+- **Summary for lists.** An optional short line shown with the entry in a Collection list.
+- **Images** come from your [media library](/content/media-library). The collection's first image field is the picture shown with the entry. If a collection has none, such as FAQs, add an image field in its Settings.
+- **Status.** **Draft** keeps the entry off your site. **Published** shows it on every page that lists the collection. Editors and above can publish; anyone else saves drafts, and someone who can publish makes them live.
+- **Position.** In a collection you order by hand, lower numbers come first. Leave it blank and a new entry goes last.
+
+To make a similar entry quickly, open one and click **Duplicate as a draft**.
+
+### Undo a change
+
+Like posts and pages, every save to an entry is kept under **Recent changes** in the entry editor. Click **Restore** to put the fields that save changed back the way they were. If someone else saved the entry while you had it open, KrateCMS stops your save so it doesn't overwrite theirs, and offers to reload the editor.
+
+## Show a collection on a page
+
+Add a **Collection list** module to any page and choose:
+
+| Setting | What it does |
+|---|---|
+| **Collection** | Which of your collections to show. |
+| **Heading** and **Intro** | Optional text above the list. |
+| **Layout** | **Cards** (the default), **Grid**, **List** or **Accordion**. Accordion suits FAQs: each title opens its entry. |
+| **Order** | The collection's own order, newest first, or A to Z. |
+| **Show at most** | A number up to 100, or blank to show every entry. |
+
+Only published entries appear. Each one shows its title, its image, its summary and its filled-in fields, in the collection's field order. Yes / no fields aren't shown. A collection with nothing published shows nothing at all, so an empty collection never leaves a gap on your page.
+
+## Let AI and other tools work with collections
+
+- **AI chat.** In [Agent mode](/ai/chat), the assistant can read your collections, propose new entries and changes for you to confirm, and add a Collection list to a page. It knows which collections your site has, so "add Sam to our team" goes into your Team collection instead of a page's text.
+- **MCP.** Connected AI assistants such as Claude get the same collection tools. See [MCP](/integrations/mcp#collections).
+- **API.** Read and write entries from your own code with the [Collections API](/api/collections).

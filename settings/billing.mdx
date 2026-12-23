@@ -1,88 +1,97 @@
 ---
-title: "Managing your billing and subscription in KrateCMS"
-description: "View your current plan, update your payment method, and download invoices from KrateCMS Billing settings — all payment processing is handled by Stripe."
+title: "Plans, free trial and billing"
+description: "What Free, Website and Built for you include, how the 14-day trial works, and how to upgrade, change your card, get invoices or cancel."
 ---
 
-The Billing settings page is where you manage your KrateCMS subscription. From here you can check your current plan and billing period, update your payment method, and access your invoice history. All payment processing is handled by Stripe — KrateCMS never stores your card details.
+Every site has one plan. Your **Billing** page shows which one, and it's where you upgrade, change your card and cancel.
 
-<Note>
-Billing is **not currently offered to sites.** The section is switched off platform-wide during the KrateCMS alpha, and it isn't a per-account setting, so it can't be enabled for your site on request. This page describes how billing will work once it ships.
-</Note>
+## Compare plans
 
-## Getting there
+Pages, posts, menus, your contact form and your Krate page are on every plan. Prices are on the [pricing page](https://kratecms.com/pricing).
 
-Navigate to **Settings → Billing** in your admin sidebar, or go directly to `/admin/settings/billing`.
+| Feature | Free | 14-day trial | Website and Built for you |
+|---|---|---|---|
+| [AI assistant](/ai/chat) | – | Yes | Yes |
+| [AI featured images](/ai/image-generation) | – | Yes | Yes |
+| Remove the "Made with KrateCMS" label | – | Yes | Yes |
+| [Your own domain](/settings/custom-domains) | – | – | Yes |
+| [Collections](/content/collections) | – | – | Yes |
+| [Style settings](/settings/brand#style) | – | – | Yes |
+| [Custom HTML](/content/pages#custom-html) | – | – | Yes |
+| [Your own Google Tag Manager container](/settings/tracking-tags) | – | – | Yes |
 
-There is no **Billing** entry in your Settings sidebar today, and requesting access won't add one — the feature is off for every site while it's still being built.
+**Built for you** has the same features as Website. The difference is that we build the site and look after it with you.
 
-## What you can do
+AI features have a monthly usage limit, on the trial and on paid plans.
 
-<CardGroup cols={2}>
-  <Card title="View your plan" icon="receipt">
-    See which plan you are currently on, your billing period (monthly or annual), and when your next renewal date is.
-  </Card>
-  <Card title="Update payment method" icon="credit-card">
-    Add or replace the card on file for your subscription. You are redirected to a secure Stripe-hosted page to enter your details.
-  </Card>
-  <Card title="Billing history" icon="clock-rotate-left">
-    View a list of all past invoices, including the amount charged, the date, and the status (paid, pending, or failed).
-  </Card>
-  <Card title="Download invoices" icon="download">
-    Download a PDF copy of any past invoice for your records or expense reporting.
-  </Card>
-</CardGroup>
+## Open your Billing page
 
-## Updating your payment method
+Click **Billing** in your admin sidebar, or go to `/admin/billing`. Only admins of the site can open it.
+
+## Try the paid features free
+
+A new site that you sign up for yourself starts a 14-day trial when you set your password. You don't enter a card.
+
+Your dashboard counts down the days. We email the site's admins three days before the last day and again on it. When the trial ends, your site moves to Free. It stays online with everything you made.
+
+Each site gets one trial. If your site is older than the trial, your dashboard offers a **Start free trial** button.
+
+## Upgrade to Website
 
 <Steps>
-  <Step title="Open Billing settings">
-    Go to **Settings → Billing**.
+  <Step title="Open Billing">
+    Click **Billing** in your admin sidebar, or **Upgrade** next to any locked feature.
   </Step>
-  <Step title="Click Update payment method">
-    Click the **Update payment method** button. You will be redirected to a secure Stripe-hosted page.
+  <Step title="Pick monthly or yearly">
+    Click the button with the price you want. You go to a secure page run by Stripe.
   </Step>
-  <Step title="Enter your new card details">
-    Fill in your new card number, expiry date, and CVC on the Stripe page and confirm.
-  </Step>
-  <Step title="Return to KrateCMS">
-    Once Stripe confirms the update, you are redirected back to your Billing settings. Your new card is now on file for future charges.
+  <Step title="Pay">
+    Enter your card on Stripe's page. You come back to your site with the plan on, and every paid feature is ready to use.
   </Step>
 </Steps>
 
-<Note>
-KrateCMS never sees or stores your card number. All payment details are entered directly on Stripe's servers, which are PCI-compliant.
-</Note>
+You can upgrade during a trial. You don't have to wait for it to end.
 
-## Viewing and downloading invoices
+## Change your card, get invoices or cancel
 
-<Steps>
-  <Step title="Open Billing settings">
-    Go to **Settings → Billing** and scroll to the **Billing history** section.
-  </Step>
-  <Step title="Find the invoice">
-    Locate the invoice you need from the list. Each row shows the date, amount, and payment status.
-  </Step>
-  <Step title="Download the PDF">
-    Click **Download** on the invoice row to save a PDF copy to your device.
-  </Step>
-</Steps>
+On your Billing page, click **Manage billing**. It opens Stripe's page for your site, where you can:
+
+- Replace the card on file
+- See and download your invoices
+- Cancel your plan
+
+For Built for you, [contact us](https://kratecms.com/contact-us) instead.
+
+## What happens when Website ends
+
+Your plan stays on until the end of the period you paid for. Then your site moves to Free. Nothing you made is deleted:
+
+- **Your site** stays online at its `kratecms.com` address.
+- **Your own domain** keeps working for 30 days. We email you twice before it's disconnected. You still own the domain.
+- **Collections** keep their entries, and lists already on your pages still show. An entry's own page stops working.
+- **Custom HTML** already on a page keeps working.
+- **Style settings** go back to the defaults, and your own tag container stops loading.
+
+Upgrade again and everything comes back. Do it within the 30 days and your domain never disconnects.
+
+Refunds are covered in our [Terms of Service](https://kratecms.com/terms-of-service).
 
 ## Frequently asked questions
 
 <AccordionGroup>
-  <Accordion title="I don't see a Billing option in my Settings sidebar. Why?">
-    The billing section is off platform-wide during the KrateCMS alpha and is not grantable per account. The **Billing** entry will appear in the Settings sidebar once the feature ships.
+  <Accordion title="Why don't I see Billing in my sidebar?">
+    Only admins of the site see it. Ask an admin of your site to upgrade or change the plan.
   </Accordion>
-  <Accordion title="Does KrateCMS store my credit card number?">
-    No. All card details are handled entirely by Stripe. KrateCMS only stores a reference token that Stripe provides — your actual card number, expiry, and CVC are never written to KrateCMS systems.
+  <Accordion title="Does KrateCMS store my card number?">
+    No. You enter your card on Stripe's page, and Stripe keeps it.
   </Accordion>
   <Accordion title="What happens if my payment fails?">
-    Stripe will automatically retry a failed payment a number of times over several days. You will receive an email notification if a charge fails. Update your payment method as soon as possible to avoid service interruption.
+    Stripe tries again over several days and emails you. Your plan stays on while it does. If it still fails, a Website plan moves to Free. Your site isn't taken down.
   </Accordion>
-  <Accordion title="Can I switch between monthly and annual billing?">
-    Plan and billing period changes are managed through your subscription. Contact support if you want to switch billing frequency or change your plan tier.
+  <Accordion title="Can I switch between monthly and yearly?">
+    Not from the Billing page yet. [Contact us](https://kratecms.com/contact-us) and we'll help.
   </Accordion>
-  <Accordion title="How do I cancel my subscription?">
-    Contact support to request a cancellation. Your access continues until the end of your current paid billing period.
+  <Accordion title="Can I charge my own visitors?">
+    Not yet. Billing covers your site's own KrateCMS plan.
   </Accordion>
 </AccordionGroup>
