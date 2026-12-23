@@ -10,7 +10,7 @@ The Collections API exposes your [collections](/content/collections): what each 
 </Warning>
 
 <Note>
-  There is no delete endpoint, and collections themselves are added in the admin. Values are checked with the entry editor's own rules, so the API accepts exactly what the editor accepts.
+  Collections come with the [Website and Built for you plans](/settings/billing); other sites get `403`. There is no delete endpoint, and collections themselves are added in the admin. Values are checked with the entry editor's own rules, so the API accepts exactly what the editor accepts.
 </Note>
 
 ---
@@ -39,6 +39,7 @@ A shortened response (the Team collection has more fields than the two shown):
       "singular_name": "Team member",
       "title_label": "Name",
       "sort_mode": "manual",
+      "entry_pages_prefix": "team",
       "fields": [
         { "key": "role", "label": "Role", "type": "text", "required": true, "options": [], "help": null, "value_format": "a string of one line, up to 500 characters" },
         { "key": "photo", "label": "Photo", "type": "image", "required": false, "options": [], "help": null, "value_format": "the integer id of an image in this site's media library" }
@@ -52,6 +53,8 @@ A shortened response (the Team collection has more fields than the two shown):
 }
 ```
 
+`entry_pages_prefix` is the first word of each entry's own page, or `null` when the collection's entry pages are off.
+
 ## GET /api/v1/collections/{handle}
 
 Returns one collection, in the same shape. The handle is the one in the collection's admin address, such as `team` or `menu-items`.
@@ -60,7 +63,7 @@ Returns one collection, in the same shape. The handle is the one in the collecti
 
 ## GET /api/v1/collections/{handle}/entries
 
-Returns a page of the collection's entries, in the collection's own order. Each entry's `fields` holds every visible field, `null` when empty. Its `status` is `draft`, `published` or `scheduled` (published, with a publish date still to come).
+Returns a page of the collection's entries, in the collection's own order. Each entry's `fields` holds every visible field, `null` when empty. Its `status` is `draft`, `published` or `scheduled` (published, with a publish date still to come). `links.page` is the entry's own page, or `null` when entry pages are off. Entries take no featured image, so put a picture in an image field.
 
 <ParamField query="status" type="string">
   `all` (the default), `published`, `scheduled` (published with a publish date still to come) or `draft`.
@@ -94,7 +97,10 @@ Returns a page of the collection's entries, in the collection's own order. Each 
       "published_at": "2027-01-14T17:00:00.000000Z",
       "created_at": "2027-01-14T16:58:00.000000Z",
       "updated_at": "2027-01-14T17:00:00.000000Z",
-      "links": { "self": "https://acme.yoursite.com/api/v1/collections/team/entries/41" }
+      "links": {
+        "self": "https://acme.yoursite.com/api/v1/collections/team/entries/41",
+        "page": "https://acme.yoursite.com/team/sam-rivera"
+      }
     }
   ],
   "meta": {
@@ -143,10 +149,6 @@ Creates an entry and returns it with `201`.
   Place in a hand-ordered collection; lower comes first. Left out, the entry goes last.
 </ParamField>
 
-<ParamField body="featured_image_media_id" type="integer">
-  The id of an image in your [media library](/api/media).
-</ParamField>
-
 Text is trimmed, and an empty string counts as no value, exactly as in the editor.
 
 ```bash
@@ -161,6 +163,6 @@ A value that doesn't fit its field returns `422` with an error under its key, su
 
 ## PATCH /api/v1/collections/{handle}/entries/{id}
 
-Changes only what you send, and in `fields` only the fields you send. Send `null` or `""` to empty a value, and a `featured_image_media_id` of `0` or `null` to remove the featured image. The whole entry is then checked, so a required field can't be emptied.
+Changes only what you send, and in `fields` only the fields you send. Send `null` or `""` to empty a value. The whole entry is then checked, so a required field can't be emptied.
 
-Each change shows in the entry's **Recent changes** in the admin, marked as coming from the API, where it can be restored. A featured image change isn't kept there, as in the editor.
+Each change shows in the entry's **Recent changes** in the admin, marked as coming from the API, where it can be restored.

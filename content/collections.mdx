@@ -9,9 +9,13 @@ Write each entry once and show it on any page with the [Collection list](#show-a
 
 Posts and pages work just as they always have. Collections are for the other kinds of content your site keeps as a list.
 
+<Note>
+  Collections come with the [Website and Built for you plans](/settings/billing). The free trial doesn't include them.
+</Note>
+
 ## Open your collections
 
-Go to **Collections** in the admin sidebar, or go directly to `/admin/collections`. The list shows each collection and how many entries it has.
+Go to **Collections** in the admin sidebar, or go directly to `/admin/collections`. The list shows each collection, how many entries it has and which pages show it.
 
 <Note>
   Anyone who can view pages can open collections and their entries. Adding or removing a collection needs settings access, which admins have.
@@ -21,10 +25,10 @@ Go to **Collections** in the admin sidebar, or go directly to `/admin/collection
 
 <Steps>
   <Step title="Pick a preset">
-    Under **Add a collection**, choose the preset closest to what you need. Each one comes with the fields that kind of content usually needs.
+    Click **Add Collection** and choose the preset closest to what you need. Each one comes with the fields that kind of content usually needs.
   </Step>
-  <Step title="Name it (optional)">
-    Type a **Name** if you want a different one, such as "Our people" instead of "Team". Leave it blank to use the preset's name.
+  <Step title="Name it">
+    Type a **Name** if you want a different one, such as "Our people" instead of "Team". Leave it blank to use the preset's name. **Custom** needs a name.
   </Step>
   <Step title="Click Add collection">
     The new collection is empty and ready for entries.
@@ -41,8 +45,21 @@ Go to **Collections** in the admin sidebar, or go directly to `/admin/collection
 | **Projects** | a project | Client, Year, Summary, Details, Image, Project link |
 | **Locations** | a location | Street address (required), City, State or region, Postal code, Phone, Email, Hours, Map link, Image |
 | **Menu items** | a dish or drink | Description, Price, Menu section, Dietary, Available, Image |
+| **Custom** | whatever you choose | None. You add your own |
 
 Every entry also has a title, shown under a label that fits the collection, such as **Name** for a team member or **Question** for an FAQ.
+
+## Change a collection's fields
+
+Open **Settings** on a collection to rename it, change the order of its entries, and add, rename, reorder or hide fields. Each field can have help text and can be required. A hidden field keeps its values, and they come back when you show it again. Changing settings needs settings access.
+
+## Give each entry its own page
+
+In a collection's **Settings**, tick **Give each published entry its own page** and choose the first word of the address. An entry of your Team collection could then live at `/team/sam-rivera`. The page shows the entry's title, image, summary and fields, search engines can find it, and Collection lists link to it.
+
+If you publish a page whose address is that same word, such as `/team`, it becomes the collection's main page and entry pages link back to it. If you later change an address, visitors who use the old one are sent to the new one.
+
+## Remove a collection
 
 You can remove a collection with **Remove**, but only while it has no entries and no page lists it.
 
@@ -52,7 +69,7 @@ Open a collection to see its entries, then click **New entry**.
 
 - **Title and fields.** Fill in the title and the collection's fields. A required field must have a value before you can save. **Formatted text** fields, such as a bio or an answer, take Markdown: `**bold**`, `*italics*`, `[a link](https://example.com)` and lists starting with `- `.
 - **Summary for lists.** An optional short line shown with the entry in a Collection list.
-- **Featured image** and image fields come from your [media library](/content/media-library).
+- **Images** come from your [media library](/content/media-library). The collection's first image field is the picture shown with the entry. If a collection has none, such as FAQs, add an image field in its Settings.
 - **Status.** **Draft** keeps the entry off your site. **Published** shows it on every page that lists the collection. Editors and above can publish; anyone else saves drafts, and someone who can publish makes them live.
 - **Position.** In a collection you order by hand, lower numbers come first. Leave it blank and a new entry goes last.
 
@@ -60,7 +77,7 @@ To make a similar entry quickly, open one and click **Duplicate as a draft**.
 
 ### Undo a change
 
-Like posts and pages, every save to an entry is kept under **Recent changes** in the entry editor. Click **Restore** to put the fields that save changed back the way they were. A featured image change isn't kept. If someone else saved the entry while you had it open, KrateCMS stops your save so it doesn't overwrite theirs, and offers to reload the editor.
+Like posts and pages, every save to an entry is kept under **Recent changes** in the entry editor. Click **Restore** to put the fields that save changed back the way they were. If someone else saved the entry while you had it open, KrateCMS stops your save so it doesn't overwrite theirs, and offers to reload the editor.
 
 ## Show a collection on a page
 

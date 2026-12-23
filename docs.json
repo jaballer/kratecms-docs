@@ -68,7 +68,6 @@
             "pages": [
               "integrations/mcp",
               "integrations/n8n",
-              "integrations/stripe",
               "integrations/email"
             ]
           }
@@ -96,5 +95,11 @@
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/integrations/stripe",
+      "destination": "/settings/billing"
+    }
+  ]
 }

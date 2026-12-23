@@ -48,7 +48,6 @@
             "group": "Integrations",
             "pages": [
               "integrations/n8n",
-              "integrations/stripe",
               "integrations/email"
             ]
           }

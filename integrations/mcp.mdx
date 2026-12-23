@@ -79,6 +79,8 @@ Pages can't be published or deleted over MCP. Do that in the page editor.
 
 ### Collections
 
+These work on sites with a [paid plan](/settings/billing).
+
 | Tool | What it does | Permission needed |
 |---|---|---|
 | `list_collections` | List your [collections](/content/collections) with their published and draft entry counts | View pages |
@@ -87,7 +89,7 @@ Pages can't be published or deleted over MCP. Do that in the page editor.
 | `search_entries` | Find entries by a word in their title, summary or field values | View pages |
 | `get_entry` | Read one entry | View pages |
 | `create_entry` | Add an entry, as a draft unless you ask for it published | Create pages, plus permission to publish entries to publish |
-| `update_entry` | Change an entry's title, fields, summary, status, position or featured image | Edit pages |
+| `update_entry` | Change an entry's title, fields, summary, status or position | Edit pages |
 | `create_collection` | Add a collection from a preset, such as Team or FAQs | Edit settings |
 
 Entries are checked with the entry editor's own rules, so an assistant can't save a value the editor would refuse. Image fields take the id of an image in your media library; use `list_media` to find one. To show a collection on a page, the assistant adds a Collection list module with `create_page` or `update_page`.
