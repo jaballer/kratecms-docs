@@ -3,7 +3,7 @@ title: "Connect an AI assistant to your site with MCP"
 description: "Let Claude or another MCP client read and manage your posts, pages, release notes, and media library directly, using the same permissions and tenant scoping as the admin."
 ---
 
-KrateCMS ships a built-in [Model Context Protocol](https://modelcontextprotocol.io) server. Connect an MCP client — Claude Desktop, Claude in Cowork, or any other — and it can read and manage your **posts**, **release notes**, and **media library**, find, read, create and update **pages**, and read your **site profile**, without you pasting content back and forth.
+KrateCMS ships a built-in [Model Context Protocol](https://modelcontextprotocol.io) server. Connect an MCP client — Claude Desktop, Claude in Cowork, or any other — and it can read and manage your **posts**, **release notes**, and **media library**, find, read, create and update **pages**, change your **brand settings and menus**, and read your **site profile**, without you pasting content back and forth.
 
 Everything the assistant does runs through the same permission, validation, and tenant-scoping rules as a signed-in user. It can't do anything the account behind its token couldn't do by hand.
 
@@ -66,8 +66,10 @@ In Cowork, the two values are configured as `KRATECMS_API_URL` (your site's base
 | `get_page` | Read one page: a plain text page as Markdown, a module page as a numbered list of its modules | View pages |
 | `create_page` | Create a page from page modules, or from Markdown as one text block | Create pages |
 | `update_page` | Change an existing page's title, excerpt, SEO fields or body | Edit pages |
+| `list_modules` | List the page modules, and which ones your site and the assistant can use | View pages |
+| `describe_module` | Read one module's fields, limits and options | View pages |
 
-Ask the assistant to change "our About page" and it finds the page, reads it, and updates it rather than making a second copy. Page tools use the same modules and checks as [Agent mode](/ai/chat): they can't add or edit a Custom HTML module or pick images from your media library, and they refuse a link to a page that doesn't exist or isn't published.
+Ask the assistant to change "our About page" and it finds the page, reads it, and updates it rather than making a second copy. Page tools use the same modules and checks as [Agent mode](/ai/chat): they can't add or edit a Custom HTML module, they can use images from your media library only in a Gallery module, and they refuse a link to a page that doesn't exist or isn't published.
 
 `update_page` changes a page built from modules one module at a time, so it can edit a hero's heading, add an FAQ section or move a module without touching the rest. On a page that is one block of plain text, it can also replace the whole body. It can also disable a module, which keeps it on the page but hides it from visitors, or enable it again; `get_page` marks a disabled module so the assistant knows visitors don't see it.
 
@@ -113,11 +115,29 @@ Ask your assistant to call `get_site_profile` before it drafts anything, so it w
 | `list_media` | List and filter your library by search, type, or source | Media |
 | `get_media` | Fetch one asset by id | Media |
 | `update_media` | Edit an asset's alt text and title | Media |
+| `upload_media` | Add an image or audio file from a public web address or from file data | Media |
 
 <Warning>
   Editing alt text through `update_media` updates **every featured-image and page-block placement** of that asset at once, since those read their description from the asset itself. Handy for fixing a description across a whole site — worth being deliberate about when asking an assistant to do it in bulk.
 
   It does not reach inline images inside post content, which carry their own per-placement alt text.
+</Warning>
+
+### Brand settings and menus
+
+Every tool here needs permission to edit settings, which your site's admins have.
+
+| Tool | What it does |
+|---|---|
+| `get_brand_settings`, `update_brand_settings` | Read or change your [brand settings](/settings/brand): colors, fonts, theme mode and, on paid plans, Style |
+| `get_custom_css`, `update_custom_css` | Read or replace your site's Custom CSS |
+| `set_site_logo` | Set your logo, dark mode logo or favicon |
+| `get_menu`, `update_menu` | Read or replace your header or footer [menu](/settings/menus) |
+| `list_site_changes` | List recent changes to these settings that can be undone |
+| `undo_site_change` | Restore what one of those changes replaced |
+
+<Warning>
+  **These changes go live right away.** Each one can be restored from **Recent changes** on the Brand settings or Menus screen.
 </Warning>
 
 ### Release notes
@@ -136,11 +156,8 @@ Ask your assistant to call `get_site_profile` before it drafts anything, so it w
 
 ## What you can't do over MCP
 
-<Warning>
-  **You can't upload files.** No image or audio bytes cross the MCP boundary. The assistant can attach, describe, and reorganize assets that are already in your [media library](/content/media-library), but the upload itself happens in the admin.
-</Warning>
-
-Media has no delete tool either — assets are reclaimed only through the library's trash, in the admin.
+- **Delete media.** Assets are removed only through the library's trash, in the admin.
+- **Work with newsletter signups.** The people who signed up, your [newsletter settings](/settings/newsletter) and your ActiveCampaign key aren't available to an assistant.
 
 ## Permissions still apply
 
