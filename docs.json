@@ -57,6 +57,7 @@
               "settings/menus",
               "settings/redirects",
               "settings/media",
+              "settings/newsletter",
               "settings/tracking-tags",
               "settings/custom-domains",
               "settings/security",
