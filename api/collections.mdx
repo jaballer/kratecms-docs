@@ -40,6 +40,7 @@ A shortened response (the Team collection has more fields than the two shown):
       "title_label": "Name",
       "sort_mode": "manual",
       "entry_pages_prefix": "team",
+      "robots_noindex": false,
       "fields": [
         { "key": "role", "label": "Role", "type": "text", "required": true, "options": [], "help": null, "value_format": "a string of one line, up to 500 characters" },
         { "key": "photo", "label": "Photo", "type": "image", "required": false, "options": [], "help": null, "value_format": "the integer id of an image in this site's media library" }
@@ -53,7 +54,7 @@ A shortened response (the Team collection has more fields than the two shown):
 }
 ```
 
-`entry_pages_prefix` is the first word of each entry's own page, or `null` when the collection's entry pages are off.
+`entry_pages_prefix` is the first word of each entry's own page, or `null` when the collection's entry pages are off. `robots_noindex` is `true` when the collection's Settings [hide all its entry pages from search engines](/content/collections#hide-entry-pages-from-search-engines).
 
 ## GET /api/v1/collections/{handle}
 
@@ -94,6 +95,7 @@ Returns a page of the collection's entries, in the collection's own order. Each 
       "fields": { "role": "Manager", "photo": 118, "bio": null, "email": null, "phone": null, "linkedin": null },
       "featured_image_media_id": null,
       "position": 2,
+      "robots_noindex": false,
       "published_at": "2027-01-14T17:00:00.000000Z",
       "created_at": "2027-01-14T16:58:00.000000Z",
       "updated_at": "2027-01-14T17:00:00.000000Z",
@@ -147,6 +149,10 @@ Creates an entry and returns it with `201`.
 
 <ParamField body="position" type="integer">
   Place in a hand-ordered collection; lower comes first. Left out, the entry goes last.
+</ParamField>
+
+<ParamField body="robots_noindex" type="boolean">
+  `true` hides the entry's own page from search engines; it stays public for anyone with the link.
 </ParamField>
 
 Text is trimmed, and an empty string counts as no value, exactly as in the editor.

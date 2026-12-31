@@ -113,6 +113,16 @@ A post's address comes from its **Permalink**: `/posts/` followed by the permali
 
 To change the address, edit **Permalink** and save. If the post is live, the old address keeps working: visitors and search engines are sent to the new one with a permanent redirect. You can see and remove these on the [Redirects](/settings/redirects) screen.
 
+## Hide a post from search engines
+
+To keep a post public without having it show up on Google, open it in the editor, select the **SEO** tab, tick **Hide from search engines** and save. Anyone with the link can still open it, but it asks search engines not to list it and leaves your sitemap.
+
+- **It takes time.** If the post is already in search results, it drops out after the search engine visits it again, which can take days or weeks.
+- **It isn't private.** It still appears in your own post lists. To limit who can read it, keep it a draft.
+- **Links.** Under **Advanced**, **Ask search engines not to follow links** covers the links in the post. Most sites never need it.
+
+Editors and above can change this; authors can't, even on their own posts. While a live post is hidden, a note at the top of its editor says so.
+
 ## Content security
 
 KrateCMS sanitizes post HTML at **render time** before showing it to readers, using HTMLPurifier. This means that any unsafe or potentially harmful markup — whether pasted from an external source or entered manually — is cleaned out before the post is displayed on a public page. Stored content may still contain the raw HTML you pasted; the protection is applied on the way out.
