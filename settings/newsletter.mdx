@@ -1,0 +1,121 @@
+---
+title: "Collect newsletter signups on your site"
+description: "Turn on the signup panel under your posts, see who confirmed, download the list as a CSV, and send people to your own ActiveCampaign list."
+---
+
+The newsletter panel lets readers leave their email address under your posts. KrateCMS confirms each address by email and keeps the list. It doesn't send newsletters: the email service you already use does that, and handles unsubscribing.
+
+The panel is on every plan. Sending signups straight to ActiveCampaign comes with the [Website and Built for you plans](/settings/billing).
+
+## Getting there
+
+Navigate to **Settings → Newsletter** in your admin sidebar, or go directly to `/admin/settings/newsletter`. You need permission to edit settings, which your site's admins have.
+
+## Turn on the signup panel
+
+<Steps>
+  <Step title="Switch it on">
+    Tick **Show the signup panel under posts**. It's off until you do.
+  </Step>
+  <Step title="Write your heading and text">
+    Fill in **Heading** (up to 120 characters) and **Text** (up to 500). Leave either blank to use the standard wording shown in the field.
+  </Step>
+  <Step title="Save">
+    Click **Save Newsletter Settings**. The panel appears under every published post, in your [brand colors](/settings/brand#colors).
+  </Step>
+</Steps>
+
+<Note>
+  If you signed up for your site yourself, the panel appears once the site is 3 days old. You can save your settings before then.
+</Note>
+
+A line under the form tells readers they agree to get newsletter emails from your site and can unsubscribe at any time. You can't edit that line, because it's saved with each signup as the record of what the person agreed to.
+
+## What a reader sees
+
+1. They enter their email address and click **Sign up**.
+2. They get an email named after your site, with a **Confirm my signup** button. The link works for 7 days.
+3. The button opens a page on your site, where they click **Confirm my signup** once more. Only then do they count as signed up.
+
+The second click is there because some email programs open links by themselves to scan them.
+
+The panel gives the same answer whether an address is new or already on your list, so nobody can use it to find out who is subscribed. One address gets at most 3 confirmation emails a day.
+
+## See who signed up
+
+The **Signups** list on the same page shows each address, whether it's confirmed, when the person signed up and the post they came from. You can search by email address.
+
+- **Not confirmed yet** means the person hasn't finished confirming. These signups are deleted 30 days after the person's last request.
+- **Delete** removes a signup and its record of consent from KrateCMS. It doesn't remove the address from your email service.
+
+## Download the list
+
+Click **Download confirmed signups (CSV)** and import the file into your email service. It holds confirmed people only, with the date they signed up, the date they confirmed, the page and the wording they agreed to.
+
+<Warning>
+  The file still includes people who have unsubscribed since, because your email service keeps track of that. When you import it again, make sure your service doesn't resubscribe them.
+</Warning>
+
+## Connect ActiveCampaign
+
+On the Website and Built for you plans, KrateCMS can add each person to one of your ActiveCampaign lists as soon as they confirm.
+
+<Steps>
+  <Step title="Find your API URL and key">
+    In ActiveCampaign, open **Settings**, then **Developer**.
+  </Step>
+  <Step title="Connect your account">
+    In KrateCMS, go to the **ActiveCampaign** section of **Settings → Newsletter**. Paste the **API URL** and **API key**, then click **Test and connect**. The key is stored encrypted and never shown again.
+  </Step>
+  <Step title="Choose a list">
+    Pick the list people should join and click **Use this list**. If your account has no lists, create one in ActiveCampaign first.
+  </Step>
+  <Step title="Send the people you already have">
+    If people confirmed before you connected, click **Send everyone who hasn't been sent**. About 20 people are sent each minute.
+  </Step>
+</Steps>
+
+Once you're connected, the **Signups** list also shows where each confirmed person stands:
+
+| Status | Meaning |
+|---|---|
+| **Sent** | They were added to your ActiveCampaign list. |
+| **Waiting** | They confirmed and haven't been sent yet. |
+| **Failed** | ActiveCampaign refused them or couldn't be reached. The reason is shown, with a **Retry** link. |
+| **Unsubscribed in ActiveCampaign** | They unsubscribed there after confirming here, so they weren't added again. |
+
+### Change or remove the connection
+
+- **Change list** affects people who confirm from then on. People already sent stay on the list they joined. Move them in ActiveCampaign.
+- **Test connection** checks that your key and list still work. If ActiveCampaign refuses the key or the list is gone, sending stops and this page tells you why.
+- **Disconnect** deletes the saved key. Your signups stay here, and nothing changes in ActiveCampaign.
+
+If your paid plan ends, sending stops and people who confirm wait on your list. After you upgrade again, click **Send everyone who hasn't been sent**.
+
+## When someone unsubscribes
+
+People unsubscribe through your email service, usually with the link in your newsletter. KrateCMS doesn't receive that, so they stay in the **Signups** list and in the CSV.
+
+If you use ActiveCampaign, KrateCMS checks your list before adding anyone and skips a person who unsubscribed after they confirmed.
+
+Someone who changes their mind can use the panel again. Confirming a second time counts as new consent. With ActiveCampaign connected, it puts them back on your list.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Why don't I see the panel under a post?">
+    Check that the panel is switched on and the post is published. It doesn't appear on drafts or scheduled posts. On a new site, wait until the site is 3 days old.
+  </Accordion>
+  <Accordion title="Can I put the panel on a page?">
+    Not yet. It appears under posts only.
+  </Accordion>
+  <Accordion title="Can I connect Mailchimp, Kit or another service?">
+    Not directly. Download the CSV and import it into your service.
+  </Accordion>
+  <Accordion title="A reader didn't get the confirmation email. What can they do?">
+    Ask them to check their spam folder, then sign up again with the same address to get a new email. An address that bounced before, or marked an earlier email as spam, may be blocked. See [Email](/integrations/email#bounce-and-complaint-handling).
+  </Accordion>
+  <Accordion title="Can the API or an AI assistant read my signups?">
+    No. Signups, newsletter settings and your ActiveCampaign key aren't available through the REST API, [MCP](/integrations/mcp) or Agent mode. Use this page instead.
+  </Accordion>
+</AccordionGroup>
