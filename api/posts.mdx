@@ -71,6 +71,8 @@ curl https://acme.yoursite.com/api/v1/posts \
       "embed_url": null,
       "embed_provider": null,
       "status": "published",
+      "robots_noindex": false,
+      "robots_nofollow": false,
       "published_at": "2025-01-15T09:00:00.000000Z",
       "created_at": "2025-01-14T18:32:00.000000Z",
       "updated_at": "2025-01-15T09:00:00.000000Z",
@@ -167,6 +169,8 @@ curl https://acme.yoursite.com/api/v1/posts/42 \
     "embed_url": null,
     "embed_provider": null,
     "status": "published",
+    "robots_noindex": false,
+    "robots_nofollow": false,
     "published_at": "2025-01-15T09:00:00.000000Z",
     "created_at": "2025-01-14T18:32:00.000000Z",
     "updated_at": "2025-01-15T09:00:00.000000Z",
@@ -242,6 +246,14 @@ curl https://acme.yoursite.com/api/v1/posts/42 \
 
 <ResponseField name="data.status" type="string">
   Publication status. One of `"draft"` or `"published"`.
+</ResponseField>
+
+<ResponseField name="data.robots_noindex" type="boolean">
+  Whether the post asks search engines not to list it. It stays public for anyone with the link.
+</ResponseField>
+
+<ResponseField name="data.robots_nofollow" type="boolean">
+  Whether the post asks search engines not to follow its links.
 </ResponseField>
 
 <ResponseField name="data.published_at" type="string | null">
@@ -325,6 +337,14 @@ Creates a new post. Requires a Bearer token. The authenticated user must have th
 
 <ParamField body="featured_image" type="file">
   Optional featured image. Accepted formats: `jpeg`, `png`, `jpg`, `webp`. Maximum file size is the limit set on your site's [Media settings](/settings/media) page — **10 MB** by default. Send as `multipart/form-data` when including this field.
+</ParamField>
+
+<ParamField body="robots_noindex" type="boolean">
+  `true` [hides the post from search engines](/content/posts#hide-a-post-from-search-engines). Only editors and above can change it.
+</ParamField>
+
+<ParamField body="robots_nofollow" type="boolean">
+  `true` asks search engines not to follow the post's links. Only editors and above can change it.
 </ParamField>
 
 <ParamField body="youtube_link" type="string">
@@ -439,6 +459,14 @@ All fields are optional — send only the fields you want to change.
 
 <ParamField body="remove_featured_image" type="boolean">
   Set to `true` to remove the current featured image without uploading a replacement. Cannot be combined with a `featured_image` upload in the same request.
+</ParamField>
+
+<ParamField body="robots_noindex" type="boolean">
+  `true` [hides the post from search engines](/content/posts#hide-a-post-from-search-engines). Only editors and above can change it.
+</ParamField>
+
+<ParamField body="robots_nofollow" type="boolean">
+  `true` asks search engines not to follow the post's links. Only editors and above can change it.
 </ParamField>
 
 <ParamField body="youtube_link" type="string">
